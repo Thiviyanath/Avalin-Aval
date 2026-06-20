@@ -1,90 +1,129 @@
-import React, { useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { MapPin, MessageCircle, CalendarDays, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import './styles.css';
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import HTMLFlipBook from "react-pageflip";
+import { MapPin, MessageCircle, RotateCcw, Volume2, VolumeX, Heart } from "lucide-react";
+import "./styles.css";
 
 const images = {
-  front: '/invitation/P&Y Front.png',
-  insideLeft: '/invitation/P&Y Inside Left.png',
-  insideRight: '/invitation/P&Y Inside Right.png',
-  back: '/invitation/P&Y Back.png',
+  front: "/invitation/P&Y Front.png",
+  insideLeft: "/invitation/P&Y Inside Left.png",
+  insideRight: "/invitation/P&Y Inside Right.png",
+  back: "/invitation/P&Y Back.png",
 };
 
-const MAP_LINK = 'https://maps.google.com/?q=Deja+blu+Thambankadavu+Beach+Road+Vadanappally+Kerala+680569+India';
-const WHATSAPP_LINK = 'https://wa.me/94771270335?text=Congratulations%20Pithushan%20%26%20Yathurshini!';
+const MAP_LINK =
+  "https://maps.google.com/?q=Deja+blu+Thambankadavu+Beach+Road+Vadanappally+Kerala+680569";
+
+const WHATSAPP_LINK =
+  "https://wa.me/94771270335?text=Congratulations%20Pithushan%20%26%20Yathurshini";
 
 function App() {
   const [opened, setOpened] = useState(false);
-  const [showBack, setShowBack] = useState(false);
   const [music, setMusic] = useState(false);
 
-  const resetCard = () => {
-    setOpened(false);
-    setShowBack(false);
-  };
-
   return (
-    <main className="page-shell">
-      <audio id="bgMusic" loop src="/music.mp3" />
-      <div className="glow glow-one" />
-      <div className="glow glow-two" />
+    <main className="app">
+      <audio id="bgMusic" loop>
+        <source src="/music.mp3" type="audio/mpeg" />
+      </audio>
 
-      <section className="hero-copy">
-        <p className="eyebrow">Avalin Avan</p>
-        <h1>Pithushan <span>&</span> Yathurshini</h1>
-        <p className="subtext">Tap the invitation to open the digital wedding card.</p>
-      </section>
+      <div className="bg-glow"></div>
+      <div className="floating-flower flower-1">🌸</div>
+      <div className="floating-flower flower-2">💐</div>
+      <div className="floating-flower flower-3">🌺</div>
 
-      <section className={`book-stage ${opened ? 'is-open' : ''} ${showBack ? 'show-back' : ''}`}>
-        {!opened && (
-          <button className="closed-card" onClick={() => setOpened(true)} aria-label="Open invitation">
-            <img src={images.front} alt="Wedding invitation front cover" />
-            <span className="tap-badge">Tap to Open</span>
+      <button
+        className="music-btn"
+        onClick={() => {
+          const audio = document.getElementById("bgMusic");
+          if (!music) {
+            audio?.play().catch(() => {});
+            setMusic(true);
+          } else {
+            audio?.pause();
+            setMusic(false);
+          }
+        }}
+      >
+        {music ? <Volume2 size={18} /> : <VolumeX size={18} />}
+      </button>
+
+      {!opened ? (
+        <section className="envelope-screen">
+          <p className="small-title">You are warmly invited</p>
+
+          <div className="envelope" onClick={() => setOpened(true)}>
+            <div className="envelope-flap"></div>
+            <div className="envelope-body">
+              <img src={images.front} alt="Wedding invitation cover" />
+            </div>
+            <div className="wax-seal">
+              <Heart size={24} fill="currentColor" />
+            </div>
+          </div>
+
+          <h1>Pithushan & Yathurshini</h1>
+          <p className="subtitle">Tap the invitation to open</p>
+
+          <button className="open-btn" onClick={() => setOpened(true)}>
+            Open Invitation
           </button>
-        )}
-
-        {opened && !showBack && (
-          <div className="open-book" role="group" aria-label="Opened wedding invitation">
-            <div className="book-page left-page">
-              <img src={images.insideLeft} alt="Inside left wedding invitation page" />
-            </div>
-            <div className="book-fold" />
-            <div className="book-page right-page">
-              <img src={images.insideRight} alt="Inside right wedding invitation page" />
-            </div>
+        </section>
+      ) : (
+        <section className="book-screen">
+          <div className="book-header">
+            <p>Avalin Avan</p>
+            <h1>Pithushan & Yathurshini</h1>
           </div>
-        )}
 
-        {opened && showBack && (
-          <div className="back-card">
-            <img src={images.back} alt="Wedding invitation back cover" />
-          </div>
-        )}
-      </section>
+          <HTMLFlipBook
+            width={420}
+            height={590}
+            size="stretch"
+            minWidth={300}
+            maxWidth={460}
+            minHeight={430}
+            maxHeight={650}
+            showCover={true}
+            mobileScrollSupport={true}
+            className="flip-book"
+          >
+            <div className="page cover-page">
+              <img src={images.front} alt="Front cover" />
+            </div>
 
-      <section className="controls" aria-label="Invitation controls">
-        {!opened ? (
-          <button className="primary-btn" onClick={() => setOpened(true)}>Open Invitation</button>
-        ) : (
-          <>
-            <button className="soft-btn" onClick={() => setShowBack(!showBack)}>
-              {showBack ? 'View Inside' : 'View Back'}
+            <div className="page">
+              <img src={images.insideLeft} alt="Inside left" />
+            </div>
+
+            <div className="page">
+              <img src={images.insideRight} alt="Inside right" />
+            </div>
+
+            <div className="page back-page">
+              <img src={images.back} alt="Back cover" />
+            </div>
+          </HTMLFlipBook>
+
+          <p className="hint">Swipe or drag the page corner</p>
+
+          <div className="actions">
+            <a href={MAP_LINK} target="_blank" rel="noreferrer">
+              <MapPin size={18} /> Location
+            </a>
+
+            <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
+              <MessageCircle size={18} /> RSVP
+            </a>
+
+            <button onClick={() => setOpened(false)}>
+              <RotateCcw size={18} /> Close
             </button>
-            <button className="soft-btn" onClick={resetCard}><RotateCcw size={18} /> Reset</button>
-          </>
-        )}
-        <a className="soft-btn" href={MAP_LINK} target="_blank" rel="noreferrer"><MapPin size={18} /> Location</a>
-        <a className="soft-btn" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle size={18} /> RSVP</a>
-        <a className="soft-btn" href="/Avalin-Avan-PY.ics" download><CalendarDays size={18} /> Save Date</a>
-        <button className="soft-btn" onClick={() => {
-          const audio = document.getElementById('bgMusic');
-          if (!audio) return;
-          if (music) { audio.pause(); setMusic(false); }
-          else { audio.play().then(() => setMusic(true)).catch(() => setMusic(false)); }
-        }}>{music ? <VolumeX size={18} /> : <Volume2 size={18} />} Music</button>
-      </section>
+          </div>
+        </section>
+      )}
     </main>
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById("root")).render(<App />);
