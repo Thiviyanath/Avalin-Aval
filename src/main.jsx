@@ -105,6 +105,11 @@ function App() {
             </div>
           </HTMLFlipBook>
 
+          <div className="swipe-hint">
+          <div className="hand">👆</div>
+          <span>Swipe to turn pages</span>
+          </div>
+
           <p className="hint">Swipe or drag the page corner</p>
 
           <div className="actions">

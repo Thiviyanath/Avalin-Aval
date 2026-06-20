@@ -253,3 +253,47 @@ body {
     justify-content: center;
   }
 }
+
+.swipe-hint {
+  position: absolute;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(74, 41, 19, 0.85);
+  color: #fff;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  animation: fadeOut 5s forwards;
+  z-index: 100;
+}
+
+.hand {
+  font-size: 24px;
+  animation: swipeHand 1.4s ease-in-out infinite;
+}
+
+@keyframes swipeHand {
+  0% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(25px);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes fadeOut {
+  0%, 80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
