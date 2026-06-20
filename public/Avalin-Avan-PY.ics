@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Avalin Avan P&Y//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:avalin-avan-py-20260823@example.com
+DTSTAMP:20260620T000000Z
+DTSTART:20260823T041700Z
+DTEND:20260823T060000Z
+SUMMARY:Pithushan & Yathurshini Wedding
+LOCATION:Deja blu, Thambankadavu Beach Road, Vadanappally, Kerala 680569, India
+DESCRIPTION:Avalin Avan - Wedding Invitation
+END:VEVENT
+END:VCALENDAR
